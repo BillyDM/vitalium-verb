@@ -18,7 +18,7 @@ use std::simd::{
     cmp::SimdPartialOrd,
     f32x4,
     num::{SimdFloat, SimdInt},
-    simd_swizzle, LaneCount, Simd, SimdElement, SupportedLaneCount,
+    simd_swizzle, Select, Simd, SimdElement,
 };
 
 #[inline(always)]
@@ -26,10 +26,7 @@ pub fn mul_add_f32<const N: usize>(
     a: Simd<f32, N>,
     b: Simd<f32, N>,
     c: Simd<f32, N>,
-) -> Simd<f32, N>
-where
-    LaneCount<N>: SupportedLaneCount,
-{
+) -> Simd<f32, N> {
     // TODO: Use fmadd if `portable_simd` gets that functionality.
     a + (b * c)
 }
@@ -39,10 +36,7 @@ pub fn mul_sub_f32<const N: usize>(
     a: Simd<f32, N>,
     b: Simd<f32, N>,
     c: Simd<f32, N>,
-) -> Simd<f32, N>
-where
-    LaneCount<N>: SupportedLaneCount,
-{
+) -> Simd<f32, N> {
     // TODO: Use fmsub if `portable_simd` gets that functionality.
     a - (b * c)
 }
@@ -52,10 +46,7 @@ pub fn interpolate_f32<const N: usize>(
     from: Simd<f32, N>,
     to: Simd<f32, N>,
     t: Simd<f32, N>,
-) -> Simd<f32, N>
-where
-    LaneCount<N>: SupportedLaneCount,
-{
+) -> Simd<f32, N> {
     mul_add_f32(from, to - from, t)
 }
 
@@ -79,10 +70,7 @@ pub fn swap_stereo_x4<T: SimdElement>(a: Simd<T, 4>) -> Simd<T, 4> {
 /// * Not be infinite
 /// * Be representable as an `i32x4`, after truncating off its fractional part
 #[inline(always)]
-pub unsafe fn simd_trunc_f32_unchecked<const N: usize>(a: Simd<f32, N>) -> Simd<f32, N>
-where
-    LaneCount<N>: SupportedLaneCount,
-{
+pub unsafe fn simd_trunc_f32_unchecked<const N: usize>(a: Simd<f32, N>) -> Simd<f32, N> {
     let a: Simd<i32, N> = a.to_int_unchecked();
     a.cast()
 }
