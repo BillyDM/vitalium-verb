@@ -9,6 +9,8 @@ A [Rust](https://www.rust-lang.org/) port of the reverb module from the [Vital](
 
 > Made using the awesome [NIH-plug](https://github.com/robbert-vdh/nih-plug) plugin development framework.
 
+> No AI/LLMs were used in any part of developing this plugin.
+
 ## Download
 
 You can download pre-built binaries for Linux, Windows, and MacOS from the [Releases](https://github.com/BillyDM/vitalium-verb/releases) tab.
